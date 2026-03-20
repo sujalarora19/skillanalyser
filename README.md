@@ -60,3 +60,6 @@ uv run python test_pipeline.py    # Full LLM pipeline tests
 - API key stored in `.env` (never hardcoded)
 - `.env.example` provided as template
 - No external scraping — all data is local JSON
+
+## Video Link
+https://www.awesomescreenshot.com/video/50640234?key=7c6e5b13bc5659a11388d1805111b2da
