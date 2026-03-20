@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Interview — Skill Gap Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 Mock Interview</h1>
+            <p class="subtitle">Role: <strong>{{ role }}</strong></p>
+        </header>
+
+        {% if error %}
+        <div class="alert alert-error">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Skills Being Tested -->
+        <section class="result-section">
+            <h2>🎯 Skills Being Tested</h2>
+            <div class="skill-tags">
+                {% for skill in selected_skills %}
+                <span class="tag tag-user">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Interview Questions -->
+        {% if questions %}
+        <section class="result-section">
+            <h2>📝 Interview Questions</h2>
+            <div class="interview-questions">
+                {% for q in questions %}
+                <div class="question-card">
+                    <span class="question-number">Q{{ loop.index }}</span>
+                    <div class="question-body">
+                        <span class="question-skill">{{ q.skill }}</span>
+                        <p class="question-text">{{ q.question }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <div class="back-link">
+            <a href="/">← Back to Analyzer</a>
+        </div>
+    </div>
+</body>
+</html>

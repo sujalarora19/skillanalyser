@@ -1,0 +1,156 @@
+{
+  "roles": [
+    {
+      "role": "Backend Developer",
+      "skills": {
+        "python": 3,
+        "api development": 3,
+        "sql": 2,
+        "docker": 2,
+        "git": 1,
+        "rest api": 3,
+        "database management system": 2,
+        "linux": 1,
+        "caching": 1,
+        "microservices": 2
+      }
+    },
+    {
+      "role": "Frontend Developer",
+      "skills": {
+        "javascript": 3,
+        "react": 3,
+        "html": 2,
+        "css": 2,
+        "typescript": 2,
+        "git": 1,
+        "responsive design": 2,
+        "webpack": 1,
+        "user interface": 2,
+        "user experience": 1
+      }
+    },
+    {
+      "role": "Data Scientist",
+      "skills": {
+        "python": 3,
+        "machine learning": 3,
+        "statistics": 3,
+        "sql": 2,
+        "data visualization": 2,
+        "pandas": 2,
+        "numpy": 1,
+        "scikit-learn": 2,
+        "deep learning": 2,
+        "natural language processing": 1
+      }
+    },
+    {
+      "role": "AI / ML Engineer",
+      "skills": {
+        "python": 3,
+        "machine learning": 3,
+        "deep learning": 3,
+        "tensorflow": 2,
+        "pytorch": 2,
+        "natural language processing": 2,
+        "computer vision": 1,
+        "docker": 2,
+        "amazon web services": 1,
+        "large language model": 2,
+        "data preprocessing": 1
+      }
+    },
+    {
+      "role": "Full Stack Developer",
+      "skills": {
+        "javascript": 3,
+        "python": 3,
+        "react": 2,
+        "node.js": 2,
+        "sql": 2,
+        "html": 1,
+        "css": 1,
+        "docker": 2,
+        "git": 1,
+        "rest api": 2,
+        "mongodb": 1
+      }
+    },
+    {
+      "role": "DevOps Engineer",
+      "skills": {
+        "docker": 3,
+        "kubernetes": 3,
+        "continuous integration and continuous deployment": 3,
+        "amazon web services": 3,
+        "linux": 2,
+        "terraform": 2,
+        "python": 2,
+        "monitoring": 1,
+        "git": 1,
+        "bash": 1
+      }
+    },
+    {
+      "role": "Product Manager",
+      "skills": {
+        "product strategy": 3,
+        "stakeholder management": 3,
+        "agile": 2,
+        "data analysis": 2,
+        "user research": 2,
+        "roadmap planning": 2,
+        "communication": 3,
+        "leadership": 2,
+        "project management": 1,
+        "sql": 1
+      }
+    },
+    {
+      "role": "Data Analyst",
+      "skills": {
+        "sql": 3,
+        "excel": 3,
+        "python": 2,
+        "data visualization": 3,
+        "statistics": 2,
+        "power bi": 2,
+        "tableau": 2,
+        "pandas": 1,
+        "business intelligence": 1,
+        "communication": 1
+      }
+    },
+    {
+      "role": "Cloud Architect",
+      "skills": {
+        "amazon web services": 3,
+        "google cloud platform": 2,
+        "microsoft azure": 2,
+        "kubernetes": 3,
+        "docker": 2,
+        "terraform": 2,
+        "networking": 2,
+        "security": 2,
+        "microservices": 2,
+        "python": 1
+      }
+    },
+    {
+      "role": "UX Designer",
+      "skills": {
+        "user research": 3,
+        "wireframing": 3,
+        "prototyping": 3,
+        "figma": 2,
+        "user interface": 2,
+        "user experience": 3,
+        "usability testing": 2,
+        "design thinking": 2,
+        "communication": 1,
+        "html": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Env files
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# PDFs (optional)
+*.pdf
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# System
+.DS_Store
+
+# Temp/data
+data/
+outputs/
+temp/
+
+# Virtual environments
+.venv

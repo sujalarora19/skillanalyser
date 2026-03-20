@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Roadmap — Skill Gap Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ Learning Roadmap</h1>
+            <p class="subtitle">Role: <strong>{{ role }}</strong> · Timeline: <strong>{{ time_available }}</strong></p>
+        </header>
+
+        <!-- Skills Context -->
+        <section class="result-section">
+            <h2>📌 Skills to Master</h2>
+            <div class="skill-tags">
+                {% for skill in missing_skills %}
+                <span class="tag tag-missing">{{ skill }}</span>
+                {% endfor %}
+            </div>
+            {% if matched_skills %}
+            <div style="margin-top: 0.75rem;">
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem;">
+                    <em>Building on your existing strengths:</em>
+                </p>
+                <div class="skill-tags">
+                    {% for skill in matched_skills %}
+                    <span class="tag tag-matched">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- Roadmap Timeline -->
+        <section class="result-section">
+            <h2>📍 Your Roadmap</h2>
+
+            {% if roadmap %}
+            <div class="roadmap-timeline">
+                {% for item in roadmap %}
+                <div class="roadmap-block">
+                    <!-- Timeframe label + vertical line dot -->
+                    <div class="roadmap-meta">
+                        <span class="roadmap-dot"></span>
+                        <span class="roadmap-timeframe">{{ item.timeframe }}</span>
+                    </div>
+
+                    <!-- Accordion card — first one open by default -->
+                    <details class="roadmap-card" {% if loop.first %}open{% endif %}>
+                        <summary class="roadmap-summary">
+                            <span class="roadmap-title">{{ item.title }}</span>
+                            <span class="roadmap-chevron">▾</span>
+                        </summary>
+
+                        <div class="roadmap-body">
+                            <p class="roadmap-description">{{ item.description }}</p>
+
+                            {% if item.skills_covered %}
+                            <div class="roadmap-skills">
+                                <span class="skills-label">Skills covered:</span>
+                                <div class="skill-tags" style="margin-top: 0.4rem;">
+                                    {% for skill in item.skills_covered %}
+                                    <span class="tag tag-missing">{{ skill }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </details>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% else %}
+            <p class="no-data">🎉 No skill gaps detected — you're already well-prepared for this role!</p>
+            {% endif %}
+        </section>
+
+        <div class="back-link">
+            <a href="/">← Analyze Another Resume</a>
+        </div>
+    </div>
+</body>
+</html>

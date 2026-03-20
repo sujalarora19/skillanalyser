@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gap Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 AI-Powered Skill Gap Analyzer</h1>
+            <p class="subtitle">Upload your resume, provide a JD — get instant skill gap analysis</p>
+        </header>
+
+        <!-- Error Messages -->
+        {% if errors %}
+        <div class="alert alert-error">
+            <ul>
+            {% for err in errors %}
+                <li>{{ err }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data" class="form-card">
+
+            <!-- Hidden field: tracks which tab is active -->
+            <input type="hidden" id="active_tab" name="active_tab" value="pdf">
+
+            <!-- ==================== Resume (always required) ==================== -->
+            <div class="form-group">
+                <label for="resume">📄 Upload Resume (PDF) <span class="required">*</span></label>
+                <input type="file" id="resume" name="resume" accept=".pdf" required>
+            </div>
+
+            <!-- ==================== JD Input Tabs ==================== -->
+            <div class="divider">
+                <span>Job Description Input</span>
+            </div>
+
+            <div class="tab-bar">
+                <button type="button" class="tab active" data-tab="pdf">📎 Upload JD PDF</button>
+                <button type="button" class="tab" data-tab="text">📋 Paste JD Text</button>
+                <button type="button" class="tab" data-tab="role">🏷️ Select Role</button>
+            </div>
+
+            <!-- Tab 1: JD PDF Upload -->
+            <div class="tab-content active" id="tab-pdf">
+                <div class="form-group">
+                    <label for="jd_file">Upload Job Description as PDF</label>
+                    <input type="file" id="jd_file" name="jd_file" accept=".pdf">
+                </div>
+            </div>
+
+            <!-- Tab 2: JD Text -->
+            <div class="tab-content" id="tab-text">
+                <div class="form-group">
+                    <label for="jd_text">Paste Job Description</label>
+                    <textarea id="jd_text" name="jd_text" rows="8"
+                        placeholder="Paste the full job description here..." disabled></textarea>
+                </div>
+            </div>
+
+            <!-- Tab 3: Predefined Role -->
+            <div class="tab-content" id="tab-role">
+                <div class="form-group">
+                    <label for="role">Select a Predefined Role</label>
+                    <select id="role" name="role" disabled>
+                        <option value="">-- Select a Role --</option>
+                        {% for r in roles %}
+                        <option value="{{ r }}">{{ r }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Fallback Mode Toggle -->
+            <div class="form-group fallback-toggle">
+                <label class="checkbox-item" style="font-size: 0.9rem;">
+                    <input type="checkbox" name="use_fallback" id="use_fallback">
+                    <span>⚡ Use keyword-only mode (no LLM — faster, works offline)</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submit-btn">🔍 Analyze Skill Gap</button>
+        </form>
+    </div>
+
+    <!-- ==================== Tab Switching JS ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            const hiddenInput = document.getElementById('active_tab');
+
+            // Input elements in each tab
+            const inputs = {
+                pdf:  document.getElementById('jd_file'),
+                text: document.getElementById('jd_text'),
+                role: document.getElementById('role'),
+            };
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const target = this.dataset.tab;
+
+                    // Toggle active tab button
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Toggle active tab content
+                    contents.forEach(c => c.classList.remove('active'));
+                    document.getElementById('tab-' + target).classList.add('active');
+
+                    // Update hidden field
+                    hiddenInput.value = target;
+
+                    // Enable only the active tab's input, disable others
+                    Object.entries(inputs).forEach(([key, el]) => {
+                        if (key === target) {
+                            el.disabled = false;
+                        } else {
+                            el.disabled = true;
+                            // Clear disabled inputs so they don't submit stale data
+                            if (el.tagName === 'SELECT') {
+                                el.selectedIndex = 0;
+                            } else if (el.tagName === 'TEXTAREA') {
+                                el.value = '';
+                            } else if (el.type === 'file') {
+                                el.value = '';
+                            }
+                        }
+                    });
+                });
+            });
+
+            // Enable PDF tab by default on load
+            inputs.pdf.disabled = false;
+            inputs.text.disabled = true;
+            inputs.role.disabled = true;
+        });
+    </script>
+</body>
+</html>

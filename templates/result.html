@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result — Skill Gap Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Skill Gap Analysis</h1>
+            <p class="subtitle">Target Role: <strong>{{ result.role }}</strong></p>
+        </header>
+
+        <!-- Error -->
+        {% if result.error %}
+        <div class="alert alert-error">
+            <p>{{ result.error }}</p>
+        </div>
+        {% endif %}
+
+        <!-- ==================== Score Card ==================== -->
+        <div class="score-card">
+            <div class="score-circle {% if result.match_percentage >= 70 %}score-high{% elif result.match_percentage >= 40 %}score-mid{% else %}score-low{% endif %}">
+                <span class="score-value">{{ result.match_percentage }}%</span>
+            </div>
+            <div class="score-details">
+                <p><strong>{{ result.matched_skills | length }}</strong> of
+                   <strong>{{ result.jd_skills | length }}</strong> required skills matched</p>
+                <p class="score-missing">
+                    <strong>{{ result.missing_skills | length }}</strong>
+                    skill{{ 's' if result.missing_skills | length != 1 }}
+                    gap{{ 's' if result.missing_skills | length != 1 }}
+                </p>
+                {% if result.weighted_match_percentage %}
+                <p class="score-weighted">Weighted Score: <strong>{{ result.weighted_match_percentage }}%</strong></p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- ==================== Resume Skills ==================== -->
+        <section class="result-section">
+            <h2>🧑‍💻 Your Skills (from Resume)</h2>
+            <div class="skill-tags">
+                {% for skill in result.resume_skills %}
+                <span class="tag tag-user">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- ==================== Matched Skills ==================== -->
+        <section class="result-section">
+            <h2>✅ Matched Skills</h2>
+            {% if result.matched_skills %}
+
+            {# Build a set of implicitly matched skill names for filtering #}
+            {% set implicit_names = result.implicitly_matched_skills | map(attribute='skill') | list %}
+
+            <div class="skill-tags">
+                {% for skill in result.matched_skills %}
+                    {% if skill not in implicit_names %}
+                    <span class="tag tag-matched">{{ skill }}</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            {% if result.implicitly_matched_skills %}
+            <div class="implicit-note">
+                <p><em>🔗 Implicit Matches</em> <span style="font-size:0.8rem; color:var(--text-muted);">(click to see reasoning)</span></p>
+                <div class="implicit-list">
+                    {% for imp in result.implicitly_matched_skills %}
+                    <details class="implicit-item">
+                        <summary class="implicit-summary">
+                            <span class="tag tag-implicit">{{ imp.skill }}</span>
+                            <span class="implicit-chevron">▾</span>
+                        </summary>
+                        <div class="implicit-body">
+                            <p class="implicit-source">
+                                <strong>Derived from:</strong> {{ imp.source }}
+                            </p>
+                            <p class="implicit-explanation">{{ imp.explanation }}</p>
+                        </div>
+                    </details>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            {% else %}
+            <p class="empty-state">No matching skills found.</p>
+            {% endif %}
+        </section>
+
+        <!-- ==================== Missing Skills ==================== -->
+        <section class="result-section">
+            <h2>❌ Missing Skills</h2>
+            {% if result.missing_skills %}
+            <div class="skill-tags">
+                {% for skill in result.missing_skills %}
+                <span class="tag tag-missing">{{ skill }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-state">🎉 No skill gaps — you're a perfect match!</p>
+            {% endif %}
+        </section>
+
+        <!-- ==================== JD Skills (Reference) ==================== -->
+        <section class="result-section collapsible">
+            <h2 class="collapse-toggle" onclick="this.parentElement.classList.toggle('open')">
+                📋 All Required Skills (from JD) <span class="toggle-icon">▸</span>
+            </h2>
+            <div class="collapse-body">
+                <div class="skill-tags">
+                    {% for skill in result.jd_skills %}
+                    <span class="tag tag-jd">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Action Buttons ==================== -->
+        <div class="action-cards">
+
+            <!-- Roadmap Trigger -->
+            <section class="result-section action-card">
+                <h2>🗺️ Learning Roadmap</h2>
+                <p class="action-desc">Get a personalized learning plan based on your skill gaps.</p>
+                <form action="/roadmap" method="POST">
+                    <input type="hidden" name="role" value="{{ result.role }}">
+                    <input type="hidden" name="missing_skills"
+                        value="{{ result.missing_skills | join(', ') }}">
+                    <input type="hidden" name="matched_skills"
+                        value="{{ result.matched_skills | join(', ') }}">
+
+                    <div class="form-group">
+                        <label for="time_available">⏱️ How much time do you have?</label>
+                        <select name="time_available" id="time_available">
+                            <option value="5 days">5 days — Quick crash course</option>
+                            <option value="20 days">20 days — Focused sprint</option>
+                            <option value="2 months" selected>2 months — Thorough study</option>
+                            <option value="6 months">6 months — Deep mastery</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">🚀 Generate Roadmap</button>
+                </form>
+            </section>
+
+            <!-- Interview Trigger -->
+            <section class="result-section action-card">
+                <h2>🎤 Mock Interview Questions</h2>
+                <p class="action-desc">Practice with role-specific questions on skills you choose.</p>
+                <form action="/interview" method="POST" id="interview-form">
+                    <input type="hidden" name="role" value="{{ result.role }}">
+
+                    <div class="form-group">
+                        <label>Select skills to practice:</label>
+                        <div class="checkbox-grid">
+                            {% for skill in result.jd_skills %}
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="selected_skills" value="{{ skill }}">
+                                <span>{{ skill }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <p class="select-hint" id="select-hint" style="display:none;">
+                        ⚠ Please select at least one skill.
+                    </p>
+
+                    <button type="submit" class="btn btn-secondary"
+                        onclick="return validateInterviewForm()">
+                        🎯 Generate Questions
+                    </button>
+                </form>
+            </section>
+        </div>
+
+        <!-- ==================== Re-analyze ==================== -->
+        <section class="result-section">
+            <h2>🔄 Re-analyze with a Different Role</h2>
+            <p class="action-desc">Switch to another predefined role and re-run the analysis instantly (same resume).</p>
+            <form action="/reanalyze" method="POST">
+                <input type="hidden" name="resume_text" value="{{ resume_text }}">
+                <input type="hidden" name="jd_text" value="{{ jd_text }}">
+                <div class="form-group">
+                    <label for="new_role">🏷️ Select Role</label>
+                    <select name="role" id="new_role">
+                        <option value="">-- Select a Role --</option>
+                        {% for r in roles %}
+                        <option value="{{ r }}" {% if r == result.role %}selected{% endif %}>{{ r }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">🔄 Re-analyze</button>
+            </form>
+        </section>
+
+        <div class="back-link">
+            <a href="/">← Analyze Another Resume</a>
+        </div>
+    </div>
+
+    <script>
+        function validateInterviewForm() {
+            const checked = document.querySelectorAll('#interview-form input[type="checkbox"]:checked');
+            const hint = document.getElementById('select-hint');
+            if (checked.length === 0) {
+                hint.style.display = 'block';
+                return false;
+            }
+            hint.style.display = 'none';
+            return true;
+        }
+    </script>
+</body>
+</html>
