@@ -1,0 +1,33 @@
+Job Description
+
+Project Role: AI / ML Engineer
+
+Project Role Description:
+Develop intelligent systems using machine learning and deep learning techniques. 
+Work on production-ready AI pipelines and deploy scalable solutions using cloud platforms.
+
+Must Have Skills:
+Machine Learning, Deep Learning, Python
+
+Good to Have Skills:
+Natural Language Processing, Generative AI
+
+Roles & Responsibilities:
+- Build and deploy machine learning models for real-world applications
+- Implement generative AI models such as GPT-based systems
+- Optimize model performance and scalability
+- Work with cloud platforms like AWS, Azure, or GCP
+- Develop prompt engineering strategies for LLM-based systems
+- Collaborate with cross-functional teams to deliver AI solutions
+
+Professional & Technical Skills:
+- Strong proficiency in Python
+- Experience with TensorFlow, PyTorch, or Keras
+- Knowledge of NLP tools such as SpaCy, NLTK, or Hugging Face
+- Familiarity with deep learning architectures and neural networks
+- Experience with data visualization tools like Matplotlib or Seaborn
+- Understanding of software development practices (Agile/Scrum)
+
+Additional Information:
+- Bachelor’s or Master’s degree in Computer Science or related field
+- Strong analytical and problem-solving skills
